@@ -57,21 +57,19 @@ class StoreDictKeyPair(configargparse.Action):
             return float(s)
 
         elif self.is_boolean(s):
-            return bool(s)
+            return s.lower() == "true"
 
         elif self.is_list(s):
-            return list([return_types(i.strip()) for i in s[1:-1].split(",")])
+            return list([self.return_typed(i.strip()) for i in s[1:-1].split(",")])
 
         elif self.is_tuple(s):
-            return tuple([return_types(i.strip()) for i in s[1:-1].split(",")])
+            return tuple([self.return_typed(i.strip()) for i in s[1:-1].split(",")])
 
         elif self.is_dictionary(s):
             tmp_dict = {}
-            items = tmp_dict.split(": ")
-            keys = items[::2]
-            values = items[1::2]
-            for k, v in zip(keys, values):
-                tmp_dict[k] = return_types(v)
+            for item in s[1:-1].split(","):
+                k, v = item.split(":")
+                tmp_dict[k.strip()] = self.return_typed(v.strip())
             return tmp_dict
 
         else:  # A string
