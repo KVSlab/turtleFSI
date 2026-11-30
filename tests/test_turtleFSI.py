@@ -9,6 +9,16 @@ from pathlib import Path
 import subprocess
 
 
+def test_store_dict_key_pair():
+    import configargparse
+    from turtleFSI.utils.argpar import StoreDictKeyPair
+
+    parser = configargparse.ArgParser()
+    parser.add_argument("--p", action=StoreDictKeyPair, nargs="+")
+    args = parser.parse_args(["--p", "a=False", "b=3", "c=[1, x]", "d={e: 0.5}"])
+    assert args.p == {"a": False, "b": 3, "c": [1, "x"], "d": {"e": 0.5}}
+
+
 def test_cfd():
     cmd = ("turtleFSI --problem TF_cfd -dt 0.01 -T 0.05 --verbose True" +
            " --folder tmp --sub-folder 1")
